@@ -1,7 +1,8 @@
 from django.shortcuts import render, redirect
-from .forms import RegisterForm
+from core.forms import RegisterForm
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth.views import LoginView
 
 def home(request):
     return render(request, 'home.html')
@@ -13,7 +14,7 @@ def register(request):
         if form.is_valid():
              user = form.save()
              login(request, user)
-             return redirect('login')
+             return redirect('dashboard')
 
     else:
         form = RegisterForm()
