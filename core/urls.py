@@ -1,11 +1,11 @@
 from django.urls import path
+from django.contrib.auth import views as auth_views
 from . import views
 
 urlpatterns = [
 
     path ('', views.home, name='home'),
-<<<<<<< Updated upstream
-=======
+
     path('register/', views.register, name='register'),
     path('dashboard/', views.dashboard, name='dashboard'),
 
@@ -26,6 +26,16 @@ urlpatterns = [
     path('activities/add/', views.activity_add, name='activity_add'),
     path('activities/<int:pk>/edit/', views.activity_edit, name='activity_edit'),
     path('activities/<int:pk>/delete/', views.activity_delete, name='activity_delete'),
->>>>>>> Stashed changes
+    # Community
+path('posts/create/', views.create_post, name='create_post'),
+path('posts/<int:pk>/like/', views.like_post, name='like_post'),
+path('posts/<int:pk>/comment/', views.add_comment, name='add_comment'),
 
+# Recovery Journal
+path('journal/', views.journal, name='journal'),
+path(
+    'journal/<int:pk>/delete/',
+    views.delete_journal_entry,
+    name='delete_journal_entry'
+),
 ]

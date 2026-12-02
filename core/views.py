@@ -1,16 +1,17 @@
-<<<<<<< Updated upstream
-from django.shortcuts import render
-
-def home(request):
-    return render(request, 'home.html')
-=======
 from django.shortcuts import render, redirect, get_object_or_404
-from .forms import RegisterForm, ActivityForm
+from .forms import (
+    RegisterForm,
+    ActivityForm,
+    PostForm,
+    CommentForm,
+    JournalEntryForm,
+)
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
-from .models import Activity
+from .models import Activity, Post, Comment, JournalEntry
 import calendar
 from django.utils import timezone
+from django.contrib import messages
 
 def home(request):
     today = timezone.localdate()
@@ -46,12 +47,21 @@ def home(request):
             })
 
         weeks.append(week_days)
-
+    posts = Post.objects.select_related(
+    'user'
+).prefetch_related(
+    'comments__user',
+    'likes'
+)
+    
     return render(request, 'home.html', {
         'calendar_weeks': weeks,
         'calendar_month': calendar.month_name[today.month],
         'calendar_year': today.year,
         'calendar_activities': activities,
+        'posts': posts,
+        'post_form': PostForm(),
+        'comment_form': CommentForm(),
     })
 
 def register(request):
@@ -210,4 +220,84 @@ def activity_delete(request, pk):
     return render(request, 'activities/activity_confirm_delete.html', {
         'activity': activity
     })
->>>>>>> Stashed changes
+
+# COMMUNITY FEATURES
+
+@login_required
+def create_post(request):
+    if request.method == 'POST':
+        form = PostForm(request.POST)
+
+        if form.is_valid():
+            post = form.save(commit=False)
+            post.user = request.user
+            post.save()
+            messages.success(request, 'Your experience was shared!')
+
+    return redirect('home')
+
+
+@login_required
+def like_post(request, pk):
+    post = get_object_or_404(Post, pk=pk)
+
+    if post.likes.filter(id=request.user.id).exists():
+        post.likes.remove(request.user)
+    else:
+        post.likes.add(request.user)
+
+    return redirect('home')
+
+
+@login_required
+def add_comment(request, pk):
+    post = get_object_or_404(Post, pk=pk)
+
+    if request.method == 'POST':
+        form = CommentForm(request.POST)
+
+        if form.is_valid():
+            comment = form.save(commit=False)
+            comment.post = post
+            comment.user = request.user
+            comment.save()
+
+    return redirect('home')
+
+
+# PRIVATE RECOVERY JOURNAL
+
+@login_required
+def journal(request):
+    if request.method == 'POST':
+        form = JournalEntryForm(request.POST)
+
+        if form.is_valid():
+            entry = form.save(commit=False)
+            entry.user = request.user
+            entry.save()
+            messages.success(request, 'Journal entry saved!')
+            return redirect('journal')
+    else:
+        form = JournalEntryForm()
+
+    entries = JournalEntry.objects.filter(user=request.user)
+
+    return render(request, 'journal.html', {
+        'form': form,
+        'entries': entries,
+    })
+
+
+@login_required
+def delete_journal_entry(request, pk):
+    entry = get_object_or_404(
+        JournalEntry,
+        pk=pk,
+        user=request.user
+    )
+
+    if request.method == 'POST':
+        entry.delete()
+
+    return redirect('journal')

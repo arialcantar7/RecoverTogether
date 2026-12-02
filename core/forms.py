@@ -1,6 +1,7 @@
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
+from .models import Activity, Post, Comment, JournalEntry
 
 
 class RegisterForm(UserCreationForm):
@@ -19,7 +20,7 @@ class RegisterForm(UserCreationForm):
         model = User
         fields = ("username", "email", "password1", "password2")
 
-from .models import Activity
+from .models import Activity, Post, Comment, JournalEntry
 
 
 class ActivityForm(forms.ModelForm):
@@ -49,4 +50,36 @@ class ActivityForm(forms.ModelForm):
                 attrs={'rows': 3}
             ),
         }
-        
+
+class PostForm(forms.ModelForm):
+    class Meta:
+        model = Post
+        fields = ['category', 'content']
+        widgets = {
+            'content': forms.Textarea(attrs={
+                'rows': 4,
+                'placeholder': 'Share your recovery experience...'
+            }),
+        }
+
+class CommentForm(forms.ModelForm):
+    class Meta:
+        model = Comment
+        fields = ['content']
+        widgets = {
+            'content': forms.TextInput(attrs={
+                'placeholder': 'Write a comment...'
+            }),
+        }
+
+
+class JournalEntryForm(forms.ModelForm):
+    class Meta:
+        model = JournalEntry
+        fields = ['title', 'content']
+        widgets = {
+            'content': forms.Textarea(attrs={
+                'rows': 6,
+                'placeholder': 'Write about your recovery journey...'
+            }),
+        }

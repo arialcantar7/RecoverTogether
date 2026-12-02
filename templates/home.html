@@ -57,17 +57,30 @@
     </section>
 
     <!-- Create Post Section -->
-    <section class="create-post">
-        <h2>Share your experience</h2>
+<section class="create-post" id="share-experience">
+    <h2>Share your experience</h2>
 
-        <p>What's happening in your recovery journey?</p>
+    <p>What's happening in your recovery journey?</p>
 
-        <textarea placeholder="Write something to the community..."></textarea>
+    {% if user.is_authenticated %}
+        <form method="POST" action="{% url 'create_post' %}">
+            {% csrf_token %}
 
-        <button type="button" disabled>
-            Share Post (coming soon)
-        </button>
-    </section>
+            <label>Recovery Category</label>
+            {{ post_form.category }}
+
+            <label>Your Experience</label>
+            {{ post_form.content }}
+
+            <button type="submit">Share Post</button>
+        </form>
+    {% else %}
+        <p>
+            <a href="{% url 'login' %}">Log in</a>
+            to share your recovery experience.
+        </p>
+    {% endif %}
+</section>
 
    
 <!-- Recovery Calendar -->
@@ -215,70 +228,108 @@
     </section>
 
     <!-- Community Feed -->
-    <section class="feed" id="journal">
+<section class="feed" id="journal">
 
-        <div class="section-heading">
-            <h2>Community Feed</h2>
+    <div class="section-heading">
+        <h2>Community Feed</h2>
+        <p>Support one another through your recovery journeys.</p>
+    </div>
 
-            <p>
-                See how others are progressing through their recovery journeys.
-            </p>
-        </div>
+    {% for post in posts %}
 
-        <!-- First Post -->
         <article class="post">
 
             <div class="post-header">
 
-                <div class="avatar">AM</div>
+                <div class="avatar">
+                    {{ post.user.username|first|upper }}
+                </div>
 
                 <div class="author-info">
-                    <h3>Alex M.</h3>
-                    <span>Broken Ankle Community</span>
+                    <h3>{{ post.user.username }}</h3>
+                    <span>{{ post.get_category_display }}</span>
+                    <br>
+                    <span>{{ post.created_at|date:"M j, Y" }}</span>
                 </div>
 
             </div>
 
             <p class="post-content">
-                This is my first week recovering from an ankle injury.
-                It has been difficult, but I'm trying to stay positive.
-                How do you cope with being less active?
+                {{ post.content|linebreaksbr }}
             </p>
 
             <div class="post-actions">
-                <span>♡ Like</span>
-                <span>Comment</span>
+
+                {% if user.is_authenticated %}
+                    <form method="POST"
+                          action="{% url 'like_post' post.id %}">
+                        {% csrf_token %}
+
+                        <button type="submit">
+                            {% if user in post.likes.all %}
+                                Unlike
+                            {% else %}
+                                Like
+                            {% endif %}
+                            ({{ post.likes.count }})
+                        </button>
+                    </form>
+                {% else %}
+                    <span>{{ post.likes.count }} Likes</span>
+                {% endif %}
+
+                <span>{{ post.comments.count }} Comments</span>
+
+            </div>
+
+            <div class="comments">
+
+                <h4>Comments</h4>
+
+                {% for comment in post.comments.all %}
+
+                    <div class="comment">
+                        <strong>{{ comment.user.username }}</strong>
+                        <p>{{ comment.content }}</p>
+                        <small>
+                            {{ comment.created_at|date:"M j, Y" }}
+                        </small>
+                    </div>
+
+                {% empty %}
+                    <p>Be the first to comment!</p>
+                {% endfor %}
+
+                {% if user.is_authenticated %}
+                    <form method="POST"
+                          action="{% url 'add_comment' post.id %}">
+                        {% csrf_token %}
+
+                        {{ comment_form.content }}
+
+                        <button type="submit">Comment</button>
+                    </form>
+                {% else %}
+                    <p>
+                        <a href="{% url 'login' %}">Log in</a>
+                        to comment.
+                    </p>
+                {% endif %}
+
             </div>
 
         </article>
 
-        <!-- Second Post -->
+    {% empty %}
+
         <article class="post">
-
-            <div class="post-header">
-
-                <div class="avatar">JR</div>
-
-                <div class="author-info">
-                    <h3>Jordan R.</h3>
-                    <span>Sports Injury Community</span>
-                </div>
-
-            </div>
-
-            <p class="post-content">
-                Sharing my recovery journey has helped me feel less alone.
-                Wishing everyone a good recovery!
-            </p>
-
-            <div class="post-actions">
-                <span>♡ Like</span>
-                <span>Comment</span>
-            </div>
-
+            <h3>No posts yet!</h3>
+            <p>Be the first person to share a recovery experience.</p>
         </article>
 
-    </section>
+    {% endfor %}
+
+</section>
 
     <!-- Footer -->
     <footer>
