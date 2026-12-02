@@ -492,3 +492,178 @@ footer {
         padding: 16px;
     }
 }
+
+
+/* Homepage Recovery Calendar */
+
+.homepage-calendar {
+    background: white;
+    border-radius: 16px;
+    padding: 25px;
+    margin: 30px 0;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+}
+
+.homepage-calendar-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.homepage-calendar-heading h2 {
+    margin-bottom: 5px;
+}
+
+.homepage-calendar-heading p {
+    color: #777;
+    margin: 0;
+}
+
+.homepage-calendar-content {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 25px;
+}
+
+.homepage-month h3 {
+    margin-top: 0;
+}
+
+.homepage-calendar-grid {
+    display: grid !important;
+    grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+    grid-auto-flow: row;
+    width: 100%;
+    text-align: center;
+    gap: 4px;
+}
+
+.homepage-calendar-grid > span,
+.homepage-calendar-grid > .homepage-calendar-day {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+}
+
+.homepage-calendar-grid.weekdays {
+    color: #888;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.homepage-calendar-day {
+    min-height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    font-size: 13px;
+    border-radius: 50%;
+    margin: 2px;
+}
+
+.homepage-calendar-day.other-month {
+    color: #ccc;
+}
+
+.homepage-calendar-day.today {
+    background: #657b5c;
+    color: white;
+}
+
+.homepage-calendar-day.has-activity:not(.today) {
+    background: #eef2e8;
+    color: #52664a;
+}
+
+.calendar-indicator {
+    width: 5px;
+    height: 5px;
+    background: #657b5c;
+    border-radius: 50%;
+    margin-top: 2px;
+}
+
+.homepage-appointment {
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.homepage-appointment p {
+    font-size: 13px;
+    color: #777;
+    margin: 5px 0;
+}
+
+.homepage-calendar-info a {
+    display: inline-block;
+    margin-top: 15px;
+    color: #657b5c;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+@media (max-width: 600px) {
+    .homepage-calendar {
+        padding: 14px;
+        margin: 18px 0;
+    }
+
+    .homepage-calendar-heading {
+        gap: 8px;
+    }
+
+    .homepage-calendar-heading h2 {
+        font-size: 19px;
+    }
+
+    .homepage-calendar-heading p {
+        font-size: 11px;
+    }
+
+    .homepage-calendar-heading .welcome-button {
+        font-size: 10px;
+        padding: 8px;
+        white-space: nowrap;
+    }
+
+    .homepage-calendar-content {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .homepage-calendar-day {
+        min-height: 30px;
+        font-size: 11px;
+    }
+
+    .homepage-calendar-info {
+        font-size: 13px;
+    }
+}
+/* Homepage calendar layout correction */
+
+.homepage-calendar-content {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: start;
+}
+
+.homepage-month {
+    width: 100%;
+    min-width: 0;
+}
+
+.homepage-calendar-grid {
+    grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+}
+
+@media (max-width: 600px) {
+    .homepage-calendar-content {
+        grid-template-columns: 1fr;
+    }
+}

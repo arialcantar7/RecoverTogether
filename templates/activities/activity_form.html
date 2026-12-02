@@ -1,0 +1,32 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ page_title }} | RecoverTogether</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    <main class="container">
+        <section class="welcome">
+            <h1>{{ page_title }}</h1>
+            <p>Organize your recovery journey and upcoming appointments.</p>
+        </section>
+
+        <section class="create-post">
+            <form method="POST">
+                {% csrf_token %}
+                {{ form.as_p }}
+
+                <button type="submit">Save Appointment</button>
+            </form>
+
+            <p>
+                <a href="{% url 'activity_list' %}">Back to My Calendar</a>
+            </p>
+            <p><a href="{% url 'home' %}">Return Home</a></p>
+        </section>
+    </main>
+</body>
+</html>
