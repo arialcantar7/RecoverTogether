@@ -16,6 +16,7 @@
 
     <nav>
         <a href="/">Home</a>
+        <a href="#calendar">Calendar</a>
         <a href="#communities">Communities</a>
         <a href="#journal">Community Feed</a>
 
@@ -67,6 +68,100 @@
             Share Post (coming soon)
         </button>
     </section>
+
+   
+<!-- Recovery Calendar -->
+<section class="homepage-calendar" id="calendar">
+
+    <div class="homepage-calendar-heading">
+        <div>
+            <h2>My Recovery Calendar</h2>
+            <p>Keep track of your appointments and recovery progress.</p>
+        </div>
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'activity_add' %}" class="welcome-button">
+                + Add Appointment
+            </a>
+        {% else %}
+            <a href="{% url 'login' %}" class="welcome-button">
+                Log In
+            </a>
+        {% endif %}
+    </div>
+
+    <div class="homepage-calendar-content">
+
+        <div class="homepage-month">
+            <h3>{{ calendar_month }} {{ calendar_year }}</h3>
+
+            <div class="homepage-calendar-grid weekdays" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));">
+                <span>Sun</span>
+                <span>Mon</span>
+                <span>Tue</span>
+                <span>Wed</span>
+                <span>Thu</span>
+                <span>Fri</span>
+                <span>Sat</span>
+            </div>
+
+            {% for week in calendar_weeks %}
+                <div class="homepage-calendar-grid" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));">
+                    {% for day in week %}
+                        <div class="homepage-calendar-day
+                            {% if not day.in_month %}other-month{% endif %}
+                            {% if day.is_today %}today{% endif %}
+                            {% if day.activities %}has-activity{% endif %}">
+
+                            {{ day.date.day }}
+
+                            {% if day.activities %}
+                                <span class="calendar-indicator"></span>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="homepage-calendar-info">
+
+            {% if user.is_authenticated %}
+
+                <h3>This Month</h3>
+
+                {% if calendar_activities %}
+                    {% for activity in calendar_activities %}
+                        <div class="homepage-appointment">
+                            <strong>{{ activity.title }}</strong>
+                            <p>
+                                {{ activity.start_time|date:"M j" }}
+                                · {{ activity.start_time|date:"g:i A" }}
+                            </p>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p>No appointments scheduled this month.</p>
+                {% endif %}
+
+                <a href="{% url 'activity_list' %}">
+                    View Full Calendar →
+                </a>
+
+            {% else %}
+
+                <h3>Your recovery, organized.</h3>
+                <p>Log in to view your personal appointments and activities.</p>
+
+                <a href="{% url 'login' %}">Log In to My Calendar</a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+</section>
+
 
     <!-- Communities Section -->
     <section class="categories" id="communities">
