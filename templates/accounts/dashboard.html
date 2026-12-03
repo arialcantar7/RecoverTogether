@@ -4,28 +4,244 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>My Dashboard | RecoverTogether</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | RecoverTogether</title>
     <link rel="stylesheet" href="{% static 'style.css' %}">
 </head>
-<body>
-    <main class="container">
-        <section class="welcome">
-            <h1>Welcome, {{ user.username }}!</h1>
-            <p>Your RecoverTogether account is ready.</p>
+
+<body class="profile-page">
+
+    <header class="account-header">
+
+        <a href="{% url 'home' %}" class="account-brand">
+            <span class="brand-icon">♥</span>
+            RecoverTogether
+        </a>
+
+        <nav>
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'activity_list' %}">My Calendar</a>
+            <a href="{% url 'home' %}#communities">Communities</a>
+            <a href="{% url 'dashboard' %}" class="active">My Profile</a>
+        </nav>
+
+        {% if profile.profile_photo %}
+            <img class="header-avatar"
+                 src="{{ profile.profile_photo.url }}"
+                 alt="Profile photo">
+        {% else %}
+            <div class="header-avatar">
+                {{ user.username|first|upper }}
+            </div>
+        {% endif %}
+
+    </header>
+
+    <main class="profile-container">
+
+        <section class="profile-heading">
+            <h1>Your space, your choices.</h1>
+            <p>
+                Manage your profile and what you share
+                with the community.
+            </p>
         </section>
 
-        <section class="create-post">
-            <h2>My Account</h2>
-            <p>Username: {{ user.username }}</p>
-            <p>Email: {{ user.email }}</p>
+        {% for message in messages %}
+            <div class="profile-message">
+                {{ message }}
+            </div>
+        {% endfor %}
 
-            <a href="{% url 'home' %}">Return Home</a>
+        <div class="profile-layout">
 
-            <form method="POST" action="{% url 'logout' %}">
-                {% csrf_token %}
-                <button type="submit">Log Out</button>
-            </form>
-        </section>
+            <!-- Profile Navigation -->
+            <aside class="profile-sidebar">
+
+                <a href="#profile" class="active">Profile</a>
+
+                <a href="#account-security">
+                    Account &amp; Security
+                </a>
+
+                <a href="#privacy">
+                    Privacy &amp; Safety
+                </a>
+
+                <a href="{% url 'emergency_contact' %}">
+                    Emergency Contact
+                </a>
+
+                <form method="POST" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit">Log Out</button>
+                </form>
+
+            </aside>
+
+            <!-- Profile Settings -->
+            <div class="profile-content">
+
+                <section class="profile-card" id="profile">
+
+                    <form method="POST"
+                          enctype="multipart/form-data">
+
+                        {% csrf_token %}
+                        {{ form.non_field_errors }}
+
+                        <!-- Profile Photo -->
+                        <div class="profile-photo-section">
+
+                            {% if profile.profile_photo %}
+                                <img class="profile-avatar"
+                                     src="{{ profile.profile_photo.url }}"
+                                     alt="Your profile photo">
+                            {% else %}
+                                <div class="profile-avatar">
+                                    {{ user.username|first|upper }}
+                                </div>
+                            {% endif %}
+
+                            <div class="photo-details">
+                                <h3>Profile photo</h3>
+
+                                <label class="photo-label"
+                                       for="{{ form.profile_photo.id_for_label }}">
+                                    Change photo
+                                </label>
+
+                                {{ form.profile_photo }}
+                                {{ form.profile_photo.errors }}
+
+                                <small>JPG or PNG, up to 5 MB</small>
+                            </div>
+
+                        </div>
+
+                        <!-- Personal Information -->
+                        <div class="profile-fields">
+
+                            <div class="profile-field">
+                                <label for="{{ form.display_name.id_for_label }}">
+                                    Display name
+                                </label>
+
+                                {{ form.display_name }}
+                                {{ form.display_name.errors }}
+
+                                <small>
+                                    Choose how you want to be known.
+                                </small>
+                            </div>
+
+                            <div class="profile-field">
+                                <label for="{{ form.email.id_for_label }}">
+                                    Email address
+                                </label>
+
+                                {{ form.email }}
+                                {{ form.email.errors }}
+
+                                <small>
+                                    Your email is not displayed on this profile to other users.
+                                </small>
+                            </div>
+
+                        </div>
+
+                        <!-- Biography -->
+                        <div class="profile-field">
+                            <label for="{{ form.bio.id_for_label }}">
+                                A little about you
+                            </label>
+
+                            {{ form.bio }}
+                            {{ form.bio.errors }}
+                        </div>
+
+                        <!-- Recovery Community -->
+                        <div class="profile-field">
+                            <label for="{{ form.recovery_community.id_for_label }}">
+                                Recovery community
+                            </label>
+
+                            {{ form.recovery_community }}
+                            {{ form.recovery_community.errors }}
+                        </div>
+
+                        <!-- Privacy Settings -->
+                        <div class="profile-privacy" id="privacy">
+
+                            <div>
+                                <strong>
+                                    Show recovery community on my public profile
+                                </strong>
+
+                                <small>
+                                    Save your preference for future
+                                    public profile sharing.
+                                </small>
+                            </div>
+
+                            <label class="profile-switch">
+                                {{ form.show_community }}
+                                <span></span>
+                            </label>
+
+                        </div>
+
+                        <!-- Save and Cancel -->
+                        <div class="profile-actions">
+
+                            <a href="{% url 'dashboard' %}"
+                               class="account-secondary">
+                                Cancel
+                            </a>
+
+                            <button type="submit"
+                                    class="account-primary">
+                                Save Changes
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+                <!-- Account Security -->
+                <section class="profile-security"
+                         id="account-security">
+
+                    <h3>Account security</h3>
+
+                    <p>Username: {{ user.username }}</p>
+
+                    <a href="{% url 'emergency_contact' %}">
+                        Manage emergency contact →
+                    </a>
+
+                    <p>
+                        You control the information you share.
+                        Never post private medical documents
+                        or sensitive personal information.
+                    </p>
+
+                </section>
+
+            </div>
+
+        </div>
+
+        <footer class="profile-footer">
+            <span>© RecoverTogether</span>
+            <span>A little stronger, together.</span>
+        </footer>
+
     </main>
+
+    {% include 'emergency_contacts.html' %}
+
 </body>
 </html>

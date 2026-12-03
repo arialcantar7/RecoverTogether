@@ -1,0 +1,50 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Activity | RecoverTogether</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body class="recovery-home-page">
+
+    <main class="container">
+
+        <section class="emergency-form-card delete-confirmation">
+
+            <h2>Delete Activity</h2>
+
+            <p>
+                Are you sure you want to delete
+                <strong>{{ activity.title }}</strong>?
+            </p>
+
+            <p>This action cannot be undone.</p>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="contact-actions">
+
+                    <a href="{% url 'activity_list' %}"
+                       class="contact-cancel">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="remove-contact">
+                        Delete Activity
+                    </button>
+
+                </div>
+            </form>
+
+        </section>
+
+    </main>
+
+    {% include 'emergency_contacts.html' %}
+
+</body>
+</html>

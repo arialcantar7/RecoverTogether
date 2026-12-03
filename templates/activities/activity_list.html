@@ -106,8 +106,26 @@
                         {% endif %}
 
                         <div class="entry-actions">
+
+                            <form method="POST"
+                                action="{% url 'activity_toggle' activity.pk %}">
+
+                                {% csrf_token %}
+
+                                <button type="submit" class="complete-button">
+                                    {% if activity.is_completed %}
+                                        ✓ Completed · Undo
+                                    {% else %}
+                                        Mark Complete
+                                    {% endif %}
+                                </button>
+
+                            </form>
+
                             <a href="{% url 'activity_edit' activity.pk %}">Edit</a>
+
                             <a href="{% url 'activity_delete' activity.pk %}">Delete</a>
+
                         </div>
                     </div>
                 </article>

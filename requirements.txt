@@ -1,3 +1,4 @@
 asgiref==3.13.0
 Django==6.1.4
+pillow==13.0.0
 sqlparse==0.6.1

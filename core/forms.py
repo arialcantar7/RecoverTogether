@@ -1,8 +1,7 @@
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
-from .models import Activity, Post, Comment, JournalEntry
-from .models import EmergencyContact
+from .models import (Activity, Post, Comment, JournalEntry, EmergencyContact,)
 
 
 class RegisterForm(UserCreationForm):
@@ -20,9 +19,6 @@ class RegisterForm(UserCreationForm):
     class Meta:
         model = User
         fields = ("username", "email", "password1", "password2")
-
-from .models import Activity, Post, Comment, JournalEntry
-
 
 class ActivityForm(forms.ModelForm):
     class Meta:

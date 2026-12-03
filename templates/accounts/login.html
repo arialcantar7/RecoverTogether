@@ -3,30 +3,93 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login | RecoverTogether</title>
     <link rel="stylesheet" href="{% static 'style.css' %}">
 </head>
-<body>
-    <main class="container">
-        <section class="create-post">
+
+<body class="auth-page">
+
+    <header class="account-header">
+        <a href="{% url 'home' %}" class="account-brand">
+            <span class="brand-icon">♥</span>
+            RecoverTogether
+        </a>
+
+        <nav>
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'register' %}">Create Account</a>
+        </nav>
+    </header>
+
+    <main class="auth-layout">
+
+        <section class="auth-welcome">
+            <span class="auth-tag">YOUR RECOVERY JOURNEY</span>
+
+            <h1>Every small step matters.</h1>
+
+            <p>
+                A supportive space to connect, reflect,
+                and move forward at your own pace.
+            </p>
+
+            <div class="auth-message">
+                ♥ A little stronger, together.
+            </div>
+        </section>
+
+        <section class="auth-card">
+
+            <div class="auth-icon">♥</div>
+
             <h1>Welcome Back</h1>
-            <p>Log in to your RecoverTogether account.</p>
+
+            <p class="auth-description">
+                Log in to continue your recovery journey.
+            </p>
 
             {% if form.errors %}
-                <p>Your username or password is incorrect.</p>
+                <div class="auth-error">
+                    Your username or password is incorrect.
+                    Please try again.
+                </div>
             {% endif %}
 
             <form method="POST">
                 {% csrf_token %}
-                {{ form.as_p }}
-                <button type="submit">Log In</button>
+
+                <label for="{{ form.username.id_for_label }}">
+                    Username
+                </label>
+                {{ form.username }}
+
+                <label for="{{ form.password.id_for_label }}">
+                    Password
+                </label>
+                {{ form.password }}
+
+                <input type="hidden" name="next" value="{{ next }}">
+
+                <button type="submit" class="account-primary">
+                    Log In
+                </button>
             </form>
 
-            <p>Don't have an account?
+            <p class="auth-footer">
+                Don't have an account?
                 <a href="{% url 'register' %}">Create one</a>
             </p>
-            <a href="{% url 'home' %}">Back to Home</a>
+
+            <a href="{% url 'home' %}" class="back-home">
+                ← Back to Home
+            </a>
+
         </section>
+
     </main>
+
+    {% include 'emergency_contacts.html' %}
+
 </body>
 </html>

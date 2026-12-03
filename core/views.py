@@ -1,24 +1,28 @@
-from django.shortcuts import render, redirect, get_object_or_404
+import calendar
 from datetime import date, datetime, time
+
+from django.shortcuts import render, redirect, get_object_or_404
 from django.http import JsonResponse
-from django.views.decorators.http import require_POST
 from django.contrib.auth.decorators import login_required
-from .models import EmergencyContact
-from .forms import EmergencyContactForm
+from django.views.decorators.http import require_POST
+from django.utils import timezone
+from django.contrib import messages
+
+from .models import (
+    Activity,
+    Post,
+    Comment,
+    JournalEntry,
+    EmergencyContact,
+)
 
 from .forms import (
-    RegisterForm,
     ActivityForm,
     PostForm,
     CommentForm,
     JournalEntryForm,
+    EmergencyContactForm,
 )
-from django.contrib.auth import login
-from django.contrib.auth.decorators import login_required
-from .models import Activity, Post, Comment, JournalEntry
-import calendar
-from django.utils import timezone
-from django.contrib import messages
 
 def home(request):
     today = timezone.localdate()
@@ -70,24 +74,6 @@ def home(request):
         'post_form': PostForm(),
         'comment_form': CommentForm(),
     })
-
-def register(request):
-    if request.method == 'POST':
-        form = RegisterForm(request.POST)
-
-        if form.is_valid():
-             user = form.save()
-             login(request, user)
-             return redirect('login')
-
-    else:
-        form = RegisterForm()
-
-    return render(request, 'accounts/register.html', {'form': form})
-
-@login_required
-def dashboard(request):
-    return render(request, 'accounts/dashboard.html')
 
 @login_required
 def activity_list(request):
