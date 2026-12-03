@@ -25,7 +25,17 @@ SECRET_KEY = 'q^g8u*qz6t2g^ne+a0zi#0age-rmq$6%1ejl+g+-9kv8na+=_1'
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    "localhost",
+    "127.0.0.1",
+    ".app.github.dev",
+]
+
+CSRF_TRUSTED_ORIGINS = [
+    "https://*.app.github.dev",
+    "https://localhost:8000",
+
+]
 
 
 # Application definition
