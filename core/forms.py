@@ -2,6 +2,7 @@ from django import forms
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
 from .models import Activity, Post, Comment, JournalEntry
+from .models import EmergencyContact
 
 
 class RegisterForm(UserCreationForm):
@@ -38,12 +39,15 @@ class ActivityForm(forms.ModelForm):
 
         widgets = {
             'start_time': forms.DateTimeInput(
+                format='%Y-%m-%dT%H:%M',
                 attrs={'type': 'datetime-local'}
             ),
             'end_time': forms.DateTimeInput(
+                format='%Y-%m-%dT%H:%M',
                 attrs={'type': 'datetime-local'}
             ),
             'reminder_at': forms.DateTimeInput(
+                format='%Y-%m-%dT%H:%M',
                 attrs={'type': 'datetime-local'}
             ),
             'description': forms.Textarea(
@@ -83,3 +87,26 @@ class JournalEntryForm(forms.ModelForm):
                 'placeholder': 'Write about your recovery journey...'
             }),
         }
+
+class EmergencyContactForm(forms.ModelForm):
+    class Meta:
+        model = EmergencyContact
+        fields = ["name", "relationship", "phone", "email"]
+
+        widgets = {
+            "name": forms.TextInput(attrs={
+                "placeholder": "Full name"
+            }),
+            "relationship": forms.TextInput(attrs={
+                "placeholder": "Friend, parent, sponsor, etc."
+            }),
+            "phone": forms.TextInput(attrs={
+                "placeholder": "Phone number",
+                "type": "tel"
+            }),
+            "email": forms.EmailInput(attrs={
+                "placeholder": "Email address (optional)"
+            }),
+        }
+
+

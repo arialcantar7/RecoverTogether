@@ -1,0 +1,133 @@
+<details class="quick-support">
+
+    <summary class="support-toggle">
+        ♥ Help &amp; Support
+    </summary>
+
+    <section class="support-panel">
+
+        <h2>Help &amp; Support</h2>
+
+        <p>
+            You don't have to navigate recovery alone.
+            Support is available when you need it.
+        </p>
+
+        {% if user.is_authenticated %}
+
+            <div class="personal-contact">
+
+                <h3>My Emergency Contact</h3>
+
+                {% if user.emergency_contact %}
+
+                    <strong>
+                        {{ user.emergency_contact.name }}
+                    </strong>
+
+                    <p>
+                        {{ user.emergency_contact.relationship }}
+                    </p>
+
+                    <div class="contact-actions">
+
+                        <a class="call-contact"
+                           href="tel:{{ user.emergency_contact.phone }}">
+                            ☎ Call Contact
+                        </a>
+
+                        <a class="contact-cancel"
+                           href="{% url 'emergency_contact' %}">
+                            Edit
+                        </a>
+
+                    </div>
+
+                {% else %}
+
+                    <p>
+                        Add someone you trust for quick
+                        access when you need support.
+                    </p>
+
+                    <a class="call-contact"
+                       href="{% url 'emergency_contact' %}">
+                        + Add Emergency Contact
+                    </a>
+
+                {% endif %}
+
+                <p class="contact-privacy">
+                    🔒 Not shared with the community
+                </p>
+
+            </div>
+
+        {% endif %}
+
+        <h3>Quick Access Resources</h3>
+
+        <a href="tel:911"
+           class="support-contact emergency-contact">
+
+            <strong>🚨 Emergency Services</strong>
+            <span>Immediate danger or medical emergency</span>
+            <span>Call 911</span>
+
+        </a>
+
+        <a href="tel:988" class="support-contact">
+
+            <strong>☎ Crisis Support</strong>
+            <span>24/7 emotional and crisis support</span>
+            <span>Call 988</span>
+
+        </a>
+
+        <a href="tel:18006624357"
+           class="support-contact">
+
+            <strong>💚 Substance Use &amp; Recovery</strong>
+            <span>Confidential treatment referrals</span>
+            <span>Call 1-800-662-4357</span>
+
+        </a>
+
+        <a href="https://findtreatment.gov/"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="support-contact">
+
+            <strong>💬 Counseling Services</strong>
+            <span>Find professional treatment and support</span>
+
+        </a>
+
+        <a href="https://findahealthcenter.hrsa.gov/"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="support-contact">
+
+            <strong>🏥 Health Services</strong>
+            <span>Find a health center near you</span>
+
+        </a>
+
+        <a href="https://www.211.org/"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="support-contact">
+
+            <strong>🤝 Community Resources</strong>
+            <span>Find local assistance and services</span>
+
+        </a>
+
+        <p class="support-note">
+            Your safety and well-being matter.
+            Reaching out is a step toward recovery.
+        </p>
+
+    </section>
+
+</details>

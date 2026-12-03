@@ -1,5 +1,5 @@
-
 from django.db import models
+from django.conf import settings
 from django.contrib.auth.models import User
 
 
@@ -110,3 +110,17 @@ class JournalEntry(models.Model):
 
     def __str__(self):
         return f"{self.title} - {self.user.username}"
+
+class EmergencyContact(models.Model):
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="emergency_contact"
+    )
+    name = models.CharField(max_length=100)
+    relationship = models.CharField(max_length=100)
+    phone = models.CharField(max_length=25)
+    email = models.EmailField(blank=True)
+
+    def __str__(self):
+        return self.name

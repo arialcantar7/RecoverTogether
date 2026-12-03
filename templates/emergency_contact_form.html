@@ -1,0 +1,96 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Emergency Contact | RecoverTogether</title>
+
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body class="recovery-home-page">
+
+    <header class="topbar">
+        <h1>RecoverTogether</h1>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="{% url 'activity_list' %}">
+                My Calendar
+            </a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <section class="contact-banner">
+            <h2>My Emergency Contact</h2>
+
+            <p>
+                Keep someone you trust within reach
+                throughout your recovery journey.
+            </p>
+        </section>
+
+        <section class="emergency-form-card">
+
+            <h2>
+                {% if contact %}
+                    Edit Emergency Contact
+                {% else %}
+                    Add Emergency Contact
+                {% endif %}
+            </h2>
+
+            <p>
+                Choose someone you feel comfortable
+                reaching out to for support.
+            </p>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <div class="contact-actions">
+                    <button type="submit">
+                        Save Emergency Contact
+                    </button>
+
+                    <a href="/" class="contact-cancel">
+                        Cancel
+                    </a>
+                </div>
+            </form>
+
+            {% if contact %}
+                <form method="POST"
+                      action="{% url 'emergency_contact_delete' %}"
+                      onsubmit="return confirm('Remove this emergency contact?');">
+
+                    {% csrf_token %}
+
+                    <button type="submit"
+                            class="remove-contact">
+                        Remove Emergency Contact
+                    </button>
+                </form>
+            {% endif %}
+
+            <div class="contact-privacy">
+                🔒 Your emergency contact information
+                is private and is not shared with
+                the community.
+            </div>
+
+        </section>
+
+    </main>
+
+{% include 'emergency_contacts.html' %}
+
+</body>
+</html>

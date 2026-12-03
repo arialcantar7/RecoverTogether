@@ -8,7 +8,7 @@
     <title>RecoverTogether</title>
     <link rel="stylesheet" href="{% static 'style.css' %}">
 </head>
-<body>
+<body class="recovery-home-page">
 
 
 <header class="topbar">
@@ -16,7 +16,7 @@
 
     <nav>
         <a href="/">Home</a>
-        <a href="#calendar">Calendar</a>
+        <a href="{% url 'activity_list' %}">My Calendar</a>
         <a href="#communities">Communities</a>
         <a href="#journal">Community Feed</a>
 
@@ -121,17 +121,18 @@
             {% for week in calendar_weeks %}
                 <div class="homepage-calendar-grid" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));">
                     {% for day in week %}
-                        <div class="homepage-calendar-day
-                            {% if not day.in_month %}other-month{% endif %}
-                            {% if day.is_today %}today{% endif %}
-                            {% if day.activities %}has-activity{% endif %}">
+                        <a href="{% url 'activity_list' %}?year={{ day.date.year }}&month={{ day.date.month }}&day={{ day.date|date:'Y-m-d' }}"
+                            class="homepage-calendar-day
+                                {% if not day.in_month %}other-month{% endif %}
+                                {% if day.is_today %}today{% endif %}
+                                {% if day.activities %}has-activity{% endif %}">
 
-                            {{ day.date.day }}
+                                {{ day.date.day }}
 
-                            {% if day.activities %}
-                                <span class="calendar-indicator"></span>
-                            {% endif %}
-                        </div>
+                                {% if day.activities %}
+                                    <span class="calendar-indicator"></span>
+                                {% endif %}
+                            </a>
                     {% endfor %}
                 </div>
             {% endfor %}
@@ -265,13 +266,23 @@
                           action="{% url 'like_post' post.id %}">
                         {% csrf_token %}
 
-                        <button type="submit">
-                            {% if user in post.likes.all %}
-                                Unlike
-                            {% else %}
-                                Like
-                            {% endif %}
-                            ({{ post.likes.count }})
+                        <button type="submit"
+                                class="like-button {% if user in post.likes.all %}liked{% endif %}"
+                                aria-label="Like or unlike post"
+                                aria-pressed="{% if user in post.likes.all %}true{% else %}false{% endif %}">
+
+                            <span class="heart">
+                                {% if user in post.likes.all %}
+                                    ♥
+                                {% else %}
+                                    ♡
+                                {% endif %}
+                            </span>
+
+                            <span class="like-count">
+                                {{ post.likes.count }}
+                            </span>
+
                         </button>
                     </form>
                 {% else %}
@@ -343,6 +354,10 @@
     </footer>
 
 </main>
+
+<script src="{% static 'interactions.js' %}" defer></script>
+
+{% include 'emergency_contacts.html' %}
 
 </body>
 </html>
