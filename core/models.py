@@ -61,7 +61,10 @@ class Post(models.Model):
         ('sprains', 'Sprains'),
         ('surgery', 'Surgery Recovery'),
         ('muscle', 'Muscle Injuries'),
+        ('supporting', 'Supporting Someone'),
         ('general', 'General Recovery'),
+        ('chronic_pain', 'Chronic Pain'),
+        ('physical_therapy', 'Physical Therapy'),
     ]
 
     user = models.ForeignKey(
@@ -124,3 +127,28 @@ class EmergencyContact(models.Model):
 
     def __str__(self):
         return self.name
+
+class CommunityMembership(models.Model):
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="community_memberships"
+    )
+
+    category = models.CharField(
+        max_length=30,
+        choices=Post.CATEGORY_CHOICES
+    )
+
+    joined_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["user", "category"],
+                name="unique_community_membership"
+            )
+        ]
+
+    def __str__(self):
+        return f"{self.user.username} - {self.category}"

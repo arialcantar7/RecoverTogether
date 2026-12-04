@@ -7,6 +7,8 @@ from django.contrib.auth.decorators import login_required
 from django.views.decorators.http import require_POST
 from django.utils import timezone
 from django.contrib import messages
+from django.http import HttpResponseBadRequest
+from .models import CommunityMembership
 
 from .models import (
     Activity,
@@ -413,3 +415,172 @@ def emergency_contact_delete(request):
 
     return redirect("emergency_contact")
 
+# Explore Communities
+
+COMMUNITIES = [
+    {
+        "slug": "broken_bones",
+        "name": "Broken bones",
+        "icon": "🦴",
+        "description": "For the small steps between cast and comeback.",
+        "about": "A place for honest conversations about fractures, casts, and getting back to everyday life."
+    },
+    {
+        "slug": "sports",
+        "name": "Sports injuries",
+        "icon": "⚽",
+        "description": "You're more than the activity you're missing.",
+        "about": "Connect with others recovering from sports injuries and finding their way back to movement."
+    },
+    {
+        "slug": "sprains",
+        "name": "Sprains",
+        "icon": "🩹",
+        "description": "A place to share the everyday ups and downs.",
+        "about": "Share your experiences, challenges, and small victories while recovering from sprains."
+    },
+    {
+        "slug": "surgery",
+        "name": "Surgery recovery",
+        "icon": "✚",
+        "description": "Find support before and after your procedure.",
+        "about": "A supportive community for people preparing for or recovering from surgery."
+    },
+    {
+        "slug": "muscle",
+        "name": "Muscle injuries",
+        "icon": "💪",
+        "description": "Recovery is easier with people in your corner.",
+        "about": "Connect with others recovering from muscle injuries at their own pace."
+    },
+    {
+        "slug": "supporting",
+        "name": "Supporting someone",
+        "icon": "♡",
+        "description": "Care and encouragement for those who care.",
+        "about": "A space for friends, family members, and caregivers supporting someone's recovery."
+    },
+    {
+        "slug": "general",
+        "name": "General recovery",
+        "icon": "🌱",
+        "description": "Every recovery journey belongs here.",
+        "about": "Share your experiences and celebrate progress with a supportive community."
+    },
+    {
+        "slug": "chronic_pain",
+        "name": "Chronic pain",
+        "icon": "💚",
+        "description": "Find support through the difficult days.",
+        "about": "A welcoming space for people living with persistent pain to share experiences, encouragement, and everyday victories."
+    },
+    {
+        "slug": "physical_therapy",
+        "name": "Physical therapy",
+        "icon": "🏃",
+        "description": "Celebrate progress, one movement at a time.",
+        "about": "Connect with others going through physical therapy, share rehabilitation milestones, and celebrate small improvements."
+    },
+]
+
+
+def explore_communities(request):
+    search = request.GET.get("q", "").strip()
+    tab = request.GET.get("tab", "all")
+    selected_slug = request.GET.get("community", "")
+
+    if tab not in ("all", "mine"):
+        tab = "all"
+
+    joined_categories = set()
+
+    if request.user.is_authenticated:
+        joined_categories = set(
+            CommunityMembership.objects.filter(
+                user=request.user
+            ).values_list("category", flat=True)
+        )
+
+    communities = []
+
+    for item in COMMUNITIES:
+        community = item.copy()
+
+        community["member_count"] = (
+            CommunityMembership.objects.filter(
+                category=community["slug"]
+            ).count()
+        )
+
+        community["joined"] = (
+            community["slug"] in joined_categories
+        )
+
+        if tab == "mine" and not community["joined"]:
+            continue
+
+        if search:
+            searchable = (
+                community["name"] + " " +
+                community["description"]
+            ).lower()
+
+            if search.lower() not in searchable:
+                continue
+
+        communities.append(community)
+
+    selected = next(
+        (
+            community for community in communities
+            if community["slug"] == selected_slug
+        ),
+        None
+    )
+
+    if selected is None and communities:
+        selected = communities[0]
+
+    posts = Post.objects.none()
+
+    if selected:
+        posts = Post.objects.filter(
+            category=selected["slug"]
+        ).select_related(
+            "user", "user__profile"
+        ).prefetch_related(
+            "likes", "comments"
+        ).order_by("-created_at")
+
+    return render(request, "communities.html", {
+        "communities": communities,
+        "selected": selected,
+        "posts": posts,
+        "search": search,
+        "tab": tab,
+    })
+
+
+@login_required
+@require_POST
+def toggle_community(request, category):
+    valid_categories = {
+        item["slug"] for item in COMMUNITIES
+    }
+
+    if category not in valid_categories:
+        return HttpResponseBadRequest("Invalid community.")
+
+    membership, created = (
+        CommunityMembership.objects.get_or_create(
+            user=request.user,
+            category=category
+        )
+    )
+
+    if not created:
+        membership.delete()
+
+    return redirect(
+        f"/communities/?community={category}"
+    )

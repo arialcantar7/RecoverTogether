@@ -24,4 +24,8 @@ urlpatterns = [
     # Emergency Contacts
     path('emergency-contact/', views.emergency_contact, name='emergency_contact'),
     path('emergency-contact/delete/', views.emergency_contact_delete, name='emergency_contact_delete'),
+
+    # Explore Communities
+    path('communities/', views.explore_communities, name='explore_communities'),
+    path('communities/<str:category>/toggle/', views.toggle_community, name='toggle_community'),
 ]

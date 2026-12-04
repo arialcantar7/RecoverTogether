@@ -21,19 +21,11 @@
         <nav>
             <a href="{% url 'home' %}">Home</a>
             <a href="{% url 'activity_list' %}">My Calendar</a>
-            <a href="{% url 'home' %}#communities">Communities</a>
+            <a href="{% url 'explore_communities' %}">Communities</a>
             <a href="{% url 'dashboard' %}" class="active">My Profile</a>
         </nav>
 
-        {% if profile.profile_photo %}
-            <img class="header-avatar"
-                 src="{{ profile.profile_photo.url }}"
-                 alt="Profile photo">
-        {% else %}
-            <div class="header-avatar">
-                {{ user.username|first|upper }}
-            </div>
-        {% endif %}
+        {% include 'header_profile.html' %}
 
     </header>
 

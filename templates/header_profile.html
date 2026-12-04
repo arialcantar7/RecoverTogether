@@ -1,0 +1,22 @@
+{% if user.is_authenticated %}
+
+    <a href="{% url 'dashboard' %}" class="header-user">
+
+        <div class="header-user-avatar">
+
+            {% if user.profile.profile_photo %}
+                <img src="{{ user.profile.profile_photo.url }}"
+                     alt="Your profile picture">
+            {% else %}
+                {{ user.username|first|upper }}
+            {% endif %}
+
+        </div>
+
+        <span class="header-username">
+            {{ user.username }}
+        </span>
+
+    </a>
+
+{% endif %}

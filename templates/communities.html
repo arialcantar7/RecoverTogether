@@ -1,0 +1,345 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Communities | RecoverTogether</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body class="communities-page">
+
+    <!-- Navigation -->
+    <header class="account-header">
+
+        <a href="{% url 'home' %}" class="account-brand">
+            <span class="brand-icon">♥</span>
+            RecoverTogether
+        </a>
+
+        <nav>
+            <a href="{% url 'home' %}">Home</a>
+
+            <a href="{% url 'activity_list' %}">
+                My Calendar
+            </a>
+
+            <a href="{% url 'explore_communities' %}"
+               class="active">
+                Communities
+            </a>
+
+            {% if user.is_authenticated %}
+                <a href="{% url 'dashboard' %}">
+                    My Profile
+                </a>
+            {% else %}
+                <a href="{% url 'login' %}">Log In</a>
+            {% endif %}
+        </nav>
+
+        {% include 'header_profile.html' %}
+
+
+    </header>
+
+    <main class="communities-container">
+
+        <!-- Page Heading -->
+        <section class="communities-heading">
+
+            <div>
+                <h1>Find people who get it.</h1>
+                <p>
+                    Explore communities built around
+                    shared experiences, not expectations.
+                </p>
+            </div>
+
+            <form method="GET" class="community-search">
+
+                <input type="hidden"
+                       name="tab"
+                       value="{{ tab }}">
+
+                <input type="search"
+                       name="q"
+                       value="{{ search }}"
+                       aria-label="Search communities"
+                       placeholder="Search injury communities">
+
+                <button type="submit">Search</button>
+
+            </form>
+
+        </section>
+
+        <!-- Community Tabs -->
+        <div class="community-tabs">
+
+            <a href="?tab=all&q={{ search|urlencode }}"
+               class="{% if tab == 'all' %}active{% endif %}">
+                All communities
+            </a>
+
+            <a href="?tab=mine&q={{ search|urlencode }}"
+               class="{% if tab == 'mine' %}active{% endif %}">
+                My communities
+            </a>
+
+        </div>
+
+        <!-- Community Cards -->
+        <section class="community-grid">
+
+            {% for community in communities %}
+
+                <article class="community-card
+                    {% if selected.slug == community.slug %}
+                        selected
+                    {% endif %}">
+
+                    <div class="community-card-top">
+
+                        <span class="community-icon">
+                            {{ community.icon }}
+                        </span>
+
+                        <span class="community-members">
+                            {{ community.member_count }}
+                            member{{ community.member_count|pluralize }}
+                        </span>
+
+                        {% if user.is_authenticated %}
+
+                            <form method="POST"
+                                  action="{% url 'toggle_community' community.slug %}">
+
+                                {% csrf_token %}
+
+                                <button type="submit"
+                                        class="community-join-small">
+
+                                    {% if community.joined %}
+                                        ✓ Joined
+                                    {% else %}
+                                        Join
+                                    {% endif %}
+
+                                </button>
+
+                            </form>
+
+                        {% else %}
+
+                            <a href="{% url 'login' %}?next={% url 'explore_communities' %}"
+                               class="community-join-small">
+                                Join
+                            </a>
+
+                        {% endif %}
+
+                    </div>
+
+                    <a class="community-card-link"
+                       href="?community={{ community.slug }}&tab={{ tab }}&q={{ search|urlencode }}">
+
+                        <h3>{{ community.name }}</h3>
+
+                        <p>{{ community.description }}</p>
+
+                    </a>
+
+                </article>
+
+            {% empty %}
+
+                <div class="community-empty">
+
+                    <h3>No communities found</h3>
+
+                    <p>
+                        Try another search or explore
+                        all available communities.
+                    </p>
+
+                    <a href="{% url 'explore_communities' %}">
+                        View all communities →
+                    </a>
+
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+        {% if selected %}
+
+            <div class="community-details-layout">
+
+                <!-- Selected Community Feed -->
+                <section class="community-feed">
+
+                    <div class="community-feed-heading">
+                        <h2>From {{ selected.name }}</h2>
+                        <p>
+                            Stories and support from this community.
+                        </p>
+                    </div>
+
+                    {% for post in posts %}
+
+                        <article class="community-post">
+
+                            <div class="community-post-header">
+
+                                <div class="community-avatar">
+
+                                    {% if post.user.profile.profile_photo %}
+
+                                        <img src="{{ post.user.profile.profile_photo.url }}"
+                                             alt="Profile picture">
+
+                                    {% else %}
+
+                                        {{ post.user.username|first|upper }}
+
+                                    {% endif %}
+
+                                </div>
+
+                                <div class="community-author">
+
+                                    <strong>
+                                        {{ post.user.profile.display_name|default:post.user.username }}
+                                    </strong>
+
+                                    <small>
+                                        {{ post.created_at|timesince }} ago
+                                    </small>
+
+                                </div>
+
+                                <span class="community-category">
+                                    {{ post.get_category_display }}
+                                </span>
+
+                            </div>
+
+                            <div class="community-post-content">
+                                {{ post.content|linebreaksbr }}
+                            </div>
+
+                            <div class="community-post-actions">
+
+                                <span>
+                                    ♡ {{ post.likes.count }}
+                                    supporter{{ post.likes.count|pluralize }}
+                                </span>
+
+                                <span>
+                                    {{ post.comments.count }}
+                                    comment{{ post.comments.count|pluralize }}
+                                </span>
+
+                            </div>
+
+                        </article>
+
+                    {% empty %}
+
+                        <div class="community-empty">
+
+                            <span class="community-empty-icon">♡</span>
+
+                            <h3>Every journey starts somewhere.</h3>
+
+                            <p>
+                                There are no posts in this community yet.
+                                Be the first to share your experience.
+                            </p>
+
+                            <a href="{% url 'home' %}"
+                               class="account-primary">
+                                Share your experience
+                            </a>
+
+                        </div>
+
+                    {% endfor %}
+
+                    <a href="{% url 'home' %}"
+                       class="community-view-more">
+                        View community feed →
+                    </a>
+
+                </section>
+
+                <!-- Community Information -->
+                <aside class="community-about">
+
+                    <h2>{{ selected.name }}</h2>
+
+                    <small>
+                        {{ selected.member_count }}
+                        member{{ selected.member_count|pluralize }}
+                        · Peer support
+                    </small>
+
+                    <p>{{ selected.about }}</p>
+
+                    {% if user.is_authenticated %}
+
+                        <form method="POST"
+                              action="{% url 'toggle_community' selected.slug %}">
+
+                            {% csrf_token %}
+
+                            <button type="submit"
+                                    class="community-membership-button
+                                    {% if selected.joined %}joined{% endif %}">
+
+                                {% if selected.joined %}
+                                    ✓ Joined · Leave community
+                                {% else %}
+                                    + Join community
+                                {% endif %}
+
+                            </button>
+
+                        </form>
+
+                    {% else %}
+
+                        <a href="{% url 'login' %}?next={% url 'explore_communities' %}"
+                           class="community-membership-button">
+                            Log in to join
+                        </a>
+
+                    {% endif %}
+
+                    <div class="community-guidelines">
+                        Share experiences, not treatment advice.
+                        Be kind. Respect each person's pace.
+                    </div>
+
+                </aside>
+
+            </div>
+
+        {% endif %}
+
+        <footer class="profile-footer">
+            <span>© 2026 RecoverTogether</span>
+            <span>A little stronger, together.</span>
+            <span>Community · Respect · Support</span>
+        </footer>
+
+    </main>
+
+    {% include 'emergency_contacts.html' %}
+
+</body>
+</html>

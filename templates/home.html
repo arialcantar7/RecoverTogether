@@ -17,7 +17,7 @@
     <nav>
         <a href="/">Home</a>
         <a href="{% url 'activity_list' %}">My Calendar</a>
-        <a href="#communities">Communities</a>
+        <a href="{% url 'explore_communities' %}">Communities</a>
         <a href="#journal">Community Feed</a>
 
         {% if user.is_authenticated %}
@@ -29,9 +29,7 @@
     </nav>
 
     {% if user.is_authenticated %}
-        <a class="login" href="{% url 'dashboard' %}">
-            Welcome, {{ user.username }}
-        </a>
+        {% include 'header_profile.html' %}
     {% else %}
         <a class="login" href="{% url 'login' %}">Log In</a>
     {% endif %}
@@ -218,15 +216,26 @@
                 </p>
             </div>
 
-            <div class="category">
-                <h3>Muscle Injuries</h3>
-                <p>
-                    Find support while recovering from muscle strains and injuries.
-                </p>
-            </div>
+                        <div class="category">
+                            <h3>Muscle Injuries</h3>
+                            <p>
+                                Find support while recovering from muscle strains and injuries.
+                            </p>
+                        </div>
 
-        </div>
-    </section>
+                        <a href="{% url 'explore_communities' %}"
+                        class="category see-more-community">
+
+                            <h3>See More Communities →</h3>
+
+                            <p>
+                                Discover more communities and find your support network.
+                            </p>
+
+                        </a>
+
+                    </div>
+                </section>
 
     <!-- Community Feed -->
 <section class="feed" id="journal">
@@ -243,7 +252,13 @@
             <div class="post-header">
 
                 <div class="avatar">
-                    {{ post.user.username|first|upper }}
+                    {% if post.user.profile.profile_photo %}
+                        <img src="{{ post.user.profile.profile_photo.url }}"
+                            alt="{{ post.user.username }}'s profile picture"
+                            class="feed-avatar">
+                    {% else %}
+                        {{ post.user.username|first|upper }}
+                    {% endif %}
                 </div>
 
                 <div class="author-info">
@@ -313,7 +328,8 @@
 
                 {% if user.is_authenticated %}
                     <form method="POST"
-                          action="{% url 'add_comment' post.id %}">
+                        class="comment-form"
+                        action="{% url 'add_comment' post.id %}">
                         {% csrf_token %}
 
                         {{ comment_form.content }}
