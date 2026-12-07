@@ -11,29 +11,7 @@
 <body class="recovery-home-page">
 
 
-<header class="topbar">
-    <h1>RecoverTogether</h1>
-
-    <nav>
-        <a href="/">Home</a>
-        <a href="{% url 'activity_list' %}">My Calendar</a>
-        <a href="{% url 'explore_communities' %}">Communities</a>
-        <a href="#journal">Community Feed</a>
-
-        {% if user.is_authenticated %}
-            <a href="{% url 'dashboard' %}">My Account</a>
-        {% else %}
-            <a href="{% url 'register' %}">Create Account</a>
-            <a href="{% url 'login' %}">Log In</a>
-        {% endif %}
-    </nav>
-
-    {% if user.is_authenticated %}
-        {% include 'header_profile.html' %}
-    {% else %}
-        <a class="login" href="{% url 'login' %}">Log In</a>
-    {% endif %}
-</header>
+{% include 'navigation.html' %}
 
 
 <main class="container">
@@ -273,6 +251,31 @@
             <p class="post-content">
                 {{ post.content|linebreaksbr }}
             </p>
+            
+            {% if user.is_authenticated and user == post.user %}
+
+                <div class="crud-actions">
+
+                    <a href="{% url 'edit_post' post.pk %}"
+                    class="crud-edit">
+                        Edit
+                    </a>
+
+                    <form method="post"
+                        action="{% url 'delete_post' post.pk %}"
+                        onsubmit="return confirm('Delete this post?');">
+
+                        {% csrf_token %}
+
+                        <button type="submit" class="crud-delete">
+                            Delete
+                        </button>
+
+                    </form>
+
+                </div>
+
+            {% endif %}
 
             <div class="post-actions">
 
@@ -317,6 +320,30 @@
                     <div class="comment">
                         <strong>{{ comment.user.username }}</strong>
                         <p>{{ comment.content }}</p>
+                        {% if user.is_authenticated and user == comment.user %}
+
+                            <div class="crud-actions">
+
+                                <a href="{% url 'edit_comment' comment.pk %}"
+                                class="crud-edit">
+                                    Edit
+                                </a>
+
+                                <form method="post"
+                                    action="{% url 'delete_comment' comment.pk %}"
+                                    onsubmit="return confirm('Delete this comment?');">
+
+                                    {% csrf_token %}
+
+                                    <button type="submit" class="crud-delete">
+                                        Delete
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        {% endif %}
                         <small>
                             {{ comment.created_at|date:"M j, Y" }}
                         </small>

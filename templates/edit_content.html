@@ -1,0 +1,48 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>{{ page_title }} | RecoverTogether</title>
+
+    <link rel="stylesheet"
+          href="{% static 'style.css' %}">
+</head>
+
+<body class="recovery-home-page">
+
+    {% include 'navigation.html' %}
+
+    <main class="container">
+
+        <form method="post">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <div class="edit-form-actions">
+
+        <button type="submit" class="save-changes-btn">
+            Save changes
+        </button>
+
+        <a href="{% url cancel_url %}" class="cancel-btn">
+            Cancel
+        </a>
+
+    </div>
+
+</form>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

@@ -13,16 +13,7 @@
 
 <body class="recovery-home-page">
 
-    <header class="topbar">
-        <h1>RecoverTogether</h1>
-
-        <nav>
-            <a href="/">Home</a>
-            <a href="{% url 'activity_list' %}">
-                My Calendar
-            </a>
-        </nav>
-    </header>
+    {% include 'navigation.html' %}
 
     <main class="container">
 

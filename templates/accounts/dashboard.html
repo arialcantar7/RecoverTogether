@@ -11,23 +11,7 @@
 
 <body class="profile-page">
 
-    <header class="account-header">
-
-        <a href="{% url 'home' %}" class="account-brand">
-            <span class="brand-icon">♥</span>
-            RecoverTogether
-        </a>
-
-        <nav>
-            <a href="{% url 'home' %}">Home</a>
-            <a href="{% url 'activity_list' %}">My Calendar</a>
-            <a href="{% url 'explore_communities' %}">Communities</a>
-            <a href="{% url 'dashboard' %}" class="active">My Profile</a>
-        </nav>
-
-        {% include 'header_profile.html' %}
-
-    </header>
+    {% include 'navigation.html' %}
 
     <main class="profile-container">
 

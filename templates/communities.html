@@ -12,36 +12,7 @@
 <body class="communities-page">
 
     <!-- Navigation -->
-    <header class="account-header">
-
-        <a href="{% url 'home' %}" class="account-brand">
-            <span class="brand-icon">♥</span>
-            RecoverTogether
-        </a>
-
-        <nav>
-            <a href="{% url 'home' %}">Home</a>
-
-            <a href="{% url 'activity_list' %}">
-                My Calendar
-            </a>
-
-            <a href="{% url 'explore_communities' %}"
-               class="active">
-                Communities
-            </a>
-
-            {% if user.is_authenticated %}
-                <a href="{% url 'dashboard' %}">
-                    My Profile
-                </a>
-            {% else %}
-                <a href="{% url 'login' %}">Log In</a>
-            {% endif %}
-        </nav>
-
-        {% include 'header_profile.html' %}
-
+    {% include 'navigation.html' %}
 
     </header>
 
@@ -231,6 +202,31 @@
                             <div class="community-post-content">
                                 {{ post.content|linebreaksbr }}
                             </div>
+                            
+                            {% if user.is_authenticated and user == post.user %}
+
+                                <div class="crud-actions">
+
+                                    <a href="{% url 'edit_post' post.pk %}"
+                                    class="crud-edit">
+                                        Edit
+                                    </a>
+
+                                    <form method="post"
+                                        action="{% url 'delete_post' post.pk %}"
+                                        onsubmit="return confirm('Delete this post?');">
+
+                                        {% csrf_token %}
+
+                                        <button type="submit" class="crud-delete">
+                                            Delete
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            {% endif %}
 
                             <div class="community-post-actions">
 

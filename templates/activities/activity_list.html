@@ -9,19 +9,7 @@
 </head>
 <body class="recovery-calendar-page">
 
-<header class="topbar">
-    <h1>RecoverTogether</h1>
-
-    <nav>
-        <a href="{% url 'home' %}">Home</a>
-        <a href="{% url 'activity_list' %}">My Calendar</a>
-        <a href="{% url 'explore_communities' %}">Communities</a>
-        <a href="{% url 'dashboard' %}">My Profile</a>
-    </nav>
-
-    {% include 'header_profile.html' %}
-
-</header>
+{% include 'navigation.html' %}
 
 <main class="container recovery-calendar">
 

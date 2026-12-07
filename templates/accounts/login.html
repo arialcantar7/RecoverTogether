@@ -10,17 +10,7 @@
 
 <body class="auth-page">
 
-    <header class="account-header">
-        <a href="{% url 'home' %}" class="account-brand">
-            <span class="brand-icon">♥</span>
-            RecoverTogether
-        </a>
-
-        <nav>
-            <a href="{% url 'home' %}">Home</a>
-            <a href="{% url 'register' %}">Create Account</a>
-        </nav>
-    </header>
+    {% include 'navigation.html' %}
 
     <main class="auth-layout">
 

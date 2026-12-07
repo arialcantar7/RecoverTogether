@@ -28,4 +28,21 @@ urlpatterns = [
     # Explore Communities
     path('communities/', views.explore_communities, name='explore_communities'),
     path('communities/<str:category>/toggle/', views.toggle_community, name='toggle_community'),
+
+    # Explore Communities
+    path('communities/', views.explore_communities, name='explore_communities'),
+    path('communities/<str:category>/toggle/', views.toggle_community, name='toggle_community'),
+
+    # Post CRUD
+    path('posts/<int:pk>/edit/',views.edit_post,name='edit_post'),
+
+    path('posts/<int:pk>/delete/',views.delete_post,name='delete_post'),
+
+    # Comment CRUD
+    path('comments/<int:pk>/edit/',views.edit_comment,name='edit_comment'),
+
+    path('comments/<int:pk>/delete/',views.delete_comment,name='delete_comment'),
+
+    # Journal CRUD
+    path('journal/<int:pk>/edit/',views.edit_journal_entry,name='edit_journal_entry'),
 ]

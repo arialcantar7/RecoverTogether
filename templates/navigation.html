@@ -1,0 +1,57 @@
+<header class="account-header">
+
+    <a href="{% url 'home' %}" class="account-brand">
+        <span class="brand-icon">♥</span>
+        RecoverTogether
+    </a>
+
+    <nav>
+
+        <a href="{% url 'home' %}"
+           class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">
+            Home
+        </a>
+
+        <a href="{% url 'activity_list' %}"
+           class="{% if request.resolver_match.url_name == 'activity_list' %}active{% endif %}">
+            My Calendar
+        </a>
+
+        <a href="{% url 'explore_communities' %}"
+           class="{% if request.resolver_match.url_name == 'explore_communities' %}active{% endif %}">
+            Communities
+        </a>
+
+        <a href="{% url 'home' %}#journal">
+            Community Feed
+        </a>
+
+        {% if user.is_authenticated %}
+
+            <a href="{% url 'journal' %}"
+               class="{% if request.resolver_match.url_name == 'journal' %}active{% endif %}">
+                My Journal
+            </a>
+
+            <a href="{% url 'dashboard' %}"
+               class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+                My Profile
+            </a>
+
+        {% else %}
+
+            <a href="{% url 'register' %}">
+                Create Account
+            </a>
+
+            <a href="{% url 'login' %}">
+                Log In
+            </a>
+
+        {% endif %}
+
+    </nav>
+
+    {% include 'header_profile.html' %}
+
+</header>

@@ -1,0 +1,132 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>My Journal | RecoverTogether</title>
+
+    <link rel="stylesheet"
+          href="{% static 'style.css' %}">
+
+</head>
+
+<body class="recovery-home-page">
+
+    {% include 'navigation.html' %}
+
+    <main class="container">
+
+        <section class="welcome">
+
+            <h1>My Private Recovery Journal</h1>
+
+            <p>
+                Track your progress and reflect on
+                your recovery journey.
+            </p>
+
+            <a href="{% url 'home' %}" class="journal-home-btn">
+                &larr; Return Home
+            </a>
+
+        </section>
+
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+
+        <!-- CREATE JOURNAL ENTRY -->
+
+        <section class="create-post">
+
+            <h2>New Journal Entry</h2>
+
+            <form method="post">
+
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <button type="submit">
+                    Save Entry
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- READ JOURNAL ENTRIES -->
+
+        <section class="feed">
+
+            <h2>My Entries</h2>
+
+            {% for entry in entries %}
+
+                <article class="post">
+
+                    <h3>{{ entry.title }}</h3>
+
+                    <small>
+                        {{ entry.created_at|date:"M j, Y" }}
+                    </small>
+
+                    <p>
+                        {{ entry.content|linebreaksbr }}
+                    </p>
+
+                    {% if user.is_authenticated and user == entry.user %}
+
+                        <div class="crud-actions">
+
+                            <!-- UPDATE -->
+
+                            <a href="{% url 'edit_journal_entry' entry.pk %}"
+                               class="crud-edit">
+                                Edit
+                            </a>
+
+                            <!-- DELETE -->
+
+                            <form method="post"
+                                  action="{% url 'delete_journal_entry' entry.pk %}"
+                                  onsubmit="return confirm('Delete this journal entry?');">
+
+                                {% csrf_token %}
+
+                                <button type="submit"
+                                        class="crud-delete">
+                                    Delete
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    {% endif %}
+
+                </article>
+
+            {% empty %}
+
+                <p>
+                    You haven't written any journal
+                    entries yet.
+                </p>
+
+            {% endfor %}
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

@@ -346,6 +346,7 @@ def journal(request):
 
 
 @login_required
+@require_POST
 def delete_journal_entry(request, pk):
     entry = get_object_or_404(
         JournalEntry,
@@ -584,3 +585,112 @@ def toggle_community(request, category):
     return redirect(
         f"/communities/?community={category}"
     )
+
+@login_required
+def edit_post(request, pk):
+    item = get_object_or_404(
+        Post,
+        pk=pk,
+        user=request.user
+    )
+
+    form = PostForm(
+        request.POST if request.method == 'POST' else None,
+        instance=item
+    )
+
+    if request.method == 'POST' and form.is_valid():
+        form.save()
+        messages.success(request, 'Changes saved!')
+        return redirect('home')
+
+    return render(request, 'edit_content.html', {
+        'form': form,
+        'page_title': 'Edit post',
+        'cancel_url': 'home',
+    })
+
+@login_required
+@require_POST
+def delete_post(request, pk):
+    item = get_object_or_404(
+        Post,
+        pk=pk,
+        user=request.user
+    )
+
+    item.delete()
+
+    messages.success(
+        request,
+        'Deleted successfully!'
+    )
+
+    return redirect('home')
+
+@login_required
+def edit_comment(request, pk):
+    item = get_object_or_404(
+        Comment,
+        pk=pk,
+        user=request.user
+    )
+
+    form = CommentForm(
+        request.POST if request.method == 'POST' else None,
+        instance=item
+    )
+
+    if request.method == 'POST' and form.is_valid():
+        form.save()
+        messages.success(request, 'Changes saved!')
+        return redirect('home')
+
+    return render(request, 'edit_content.html', {
+        'form': form,
+        'page_title': 'Edit comment',
+        'cancel_url': 'home',
+    })
+
+@login_required
+@require_POST
+def delete_comment(request, pk):
+    item = get_object_or_404(
+        Comment,
+        pk=pk,
+        user=request.user
+    )
+
+    item.delete()
+
+    messages.success(
+        request,
+        'Deleted successfully!'
+    )
+
+    return redirect('home')
+
+@login_required
+def edit_journal_entry(request, pk):
+    item = get_object_or_404(
+        JournalEntry,
+        pk=pk,
+        user=request.user
+    )
+
+    form = JournalEntryForm(
+        request.POST if request.method == 'POST' else None,
+        instance=item
+    )
+
+    if request.method == 'POST' and form.is_valid():
+        form.save()
+        messages.success(request, 'Changes saved!')
+        return redirect('journal')
+
+    return render(request, 'edit_content.html', {
+        'form': form,
+        'page_title': 'Edit journal entry',
+        'cancel_url': 'journal',
+    })
+
