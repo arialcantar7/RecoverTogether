@@ -1,59 +1,106 @@
 # RecoverTogether
-A social support app for injury recovery
+A social support application for injury recovery.
 
 ## Team Members
-
 - Angelina Chavera
 - Jose Alvarez
 - Ariana Alcantar
 
 ## Project Description
 
-RecoverTogether is a social media app that lets people recovering from injuries connect with others who have similar experiences. Users can share their recovery journeys, ask questions, discuss challenges, and support one another throughout the healing process.
+RecoverTogether is a web application designed to help people recovering from injuries connect with others who have similar experiences. Users can share their experiences, ask questions, interact with community posts, and keep track of their recovery activities.
 
-The purpose of this application is to create a supportive online community where people can share personal experiences and find encouragement while recovering from injuries.
+The goal is to provide a place where people can find support, exchange experiences, and stay organized throughout their recovery.
 
-## Main Features
+## Features
 
-- **User Accounts:** Users can create accounts, log in, and manage their profiles.
-- **Community Feed:** Users can create posts and view posts shared by other members.
-- **Comments:** Users can comment on posts and offer support to others.
-- **Injury Categories:** Users can explore posts related to different injuries, such as sprains, broken bones, and sports injuries.
-- **Recovery Journal:** Users can record their recovery progress and personal experiences.
-- **Post Management:** Users can create, read, edit, and delete their own posts.
+### User Accounts
+- Create an account and log in.
+- Access a personal account dashboard.
+- Log out securely.
+
+### Community Feed
+- Share recovery experiences and questions.
+- View posts from other users.
+- Like posts.
+- Comment on posts.
+- Organize posts by injury category.
+
+### Injury Categories
+- Broken Bones
+- Sports Injuries
+- Sprains
+- Surgery Recovery
+- Muscle Injuries
+- General Recovery
+
+### Recovery Calendar and Activity Manager
+- View a monthly calendar.
+- Add appointments and activities.
+- Edit and delete scheduled activities.
+- Add descriptions and locations.
+- Mark activities as completed.
+- Filter activities by completion status.
+- Organize appointments into categories, including doctor appointments, therapy, and personal activities.
+
+### Recovery Journal
+- Create personal journal entries.
+- Record recovery experiences and progress.
+- View previous entries.
+- Delete journal entries.
+
+### Emergency Contacts
+- Save an emergency contact.
+- Store the contact's name, relationship, phone number, and email.
+- Update or delete emergency contact information.
+
+## Technologies Used
+
+- Python
+- Django
+- HTML
+- CSS
+- JavaScript
+- SQLite
+- GitHub and GitHub Codespaces
 
 ## Project Objectives
 
-The goal of RecoverTogether is to develop a social application that helps people connect and support one another during injury recovery. This project will allow us to practice software development, CRUD operations, teamwork, version control, and software testing.
+The purpose of RecoverTogether is to create a useful application that combines social interaction with personal recovery organization.
 
-The application will provide peer support and personal experiences, not replace professional medical advice.
+The project also provides experience with:
+- Web application development.
+- Database models and migrations.
+- Create, Read, Update, and Delete (CRUD) operations.
+- User authentication.
+- Frontend and backend development.
+- Team collaboration using Git and GitHub.
+- Testing and debugging.
 
-## Technologies
+## Running the Project
 
-The programming language, framework, and database has not been chosen and is to be determined.
+1. Clone the GitHub repository.
+2. Create and activate a Python virtual environment.
+3. Install the required dependencies:
 
-## Agile Planning
+   `pip install -r requirements.txt`
 
-The project will be developed in smaller stages using Agile methodology. Tasks will be divided among team members, and progress will be reviewed throughout development.
+4. Apply database migrations:
 
-## Team Responsibilities
+   `python manage.py migrate`
 
-Team members will collaborate on the development of RecoverTogether, including project setup, application development, testing, and documentation. Specific responsibilities will be assigned as the project progresses.
+5. Start the development server:
 
-### Initial Sprint
+   `python manage.py runserver`
 
-- Finalize the project idea and main features.
-- Create the GitHub repository.
-- Set up the development environment.
-- Write the project documentation.
-- Divide responsibilities among team members.
-- Plan the next development sprint.
+6. Open `http://127.0.0.1:8000/` in your browser.
 
-### Future Development
+For GitHub Codespaces, start the server using:
 
-- Design the home page and user interface.
-- Implement user registration and login.
-- Develop the community feed and posting system.
-- Add comments and injury categories.
-- Implement create, read, update, and delete operations.
-- Test the application and document its features.
+`python manage.py runserver 0.0.0.0:8000`
+
+Then open port 8000 in the Ports tab.
+
+## Important Note
+
+RecoverTogether is intended for peer support and personal organization. It does not replace professional medical advice, diagnosis, or treatment.
